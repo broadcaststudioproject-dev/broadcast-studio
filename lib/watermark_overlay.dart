@@ -351,8 +351,8 @@ class _ScrollingWatermarkPlayerState extends State<_ScrollingWatermarkPlayer>
         child: AnimatedBuilder(
           animation: _animController,
           builder: (context, child) {
-            final double startX = screenSize.width + 20;
-            const double endX = -320;
+            const double startX = -320;
+            final double endX = screenSize.width + 20;
             final double currentX =
                 startX + (endX - startX) * _animController.value;
 
