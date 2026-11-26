@@ -239,8 +239,9 @@ class StreamServiceManager {
 
       final args = <String>[
         '-y',
+        '-thread_queue_size', '512',
         '-f', 'gdigrab',
-        '-framerate', '25',
+        '-framerate', '30',
         '-draw_mouse', '0',
         '-i', 'desktop',
         if (audioDevice != null) ...[
@@ -255,7 +256,7 @@ class StreamServiceManager {
             'scale=1920:1080:force_original_aspect_ratio=decrease,'
             'pad=1920:1080:(ow-iw)/2:(oh-ih)/2',
         '-c:v', 'libx264',
-        '-preset', 'ultrafast',
+        '-preset', 'superfast',
         '-tune', 'zerolatency',
         '-pix_fmt', 'yuv420p',
         '-b:v', '4500k',
@@ -684,7 +685,9 @@ class _StudioScreenState extends State<StudioScreen>
         for (var item in items.take(20)) {
           final titleEls = item.findElements('title');
           if (titleEls.isEmpty) continue;
-          final t = titleEls.first.innerText.trim();
+          final raw = titleEls.first.innerText.trim();
+          final dashIdx = raw.lastIndexOf(' - ');
+          final t = (dashIdx > 0 ? raw.substring(0, dashIdx) : raw).trim();
           if (t.isNotEmpty) titles.add(t);
         }
         if (titles.isNotEmpty && mounted) {
@@ -2761,7 +2764,7 @@ class _StudioScreenState extends State<StudioScreen>
       );
     } else if (vc != null && vc.value.isInitialized) {
       content = FittedBox(
-        fit: BoxFit.fill,
+        fit: BoxFit.contain,
         child: SizedBox(
           width: vc.value.size.width,
           height: vc.value.size.height,
@@ -2772,7 +2775,7 @@ class _StudioScreenState extends State<StudioScreen>
       content = SizedBox.expand(
         child: Image.file(
           File(paths[index % paths.length]),
-          fit: BoxFit.fill,
+          fit: BoxFit.contain,
           errorBuilder: (_, __, ___) => const SizedBox.shrink(),
         ),
       );
