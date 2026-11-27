@@ -18,7 +18,7 @@ class AdminSecurityConfig {
 }
 
 class DeviceSecurityService {
-  static Future> getDeviceDetails() async {
+  static Future getDeviceDetails() async {
     final deviceInfo = DeviceInfoPlugin();
     String rawId = 'UNKNOWN';
     String model = 'Unknown Device';
@@ -119,7 +119,7 @@ class DeviceSecurityService {
     }
   }
 
-  static Future> fetchAllDevices() async {
+  static Future fetchAllDevices() async {
     final url = Uri.parse('${AdminSecurityConfig.firebaseDbUrl}/devices.json');
     final res = await http.get(url).timeout(const Duration(seconds: 10));
     if (res.statusCode == 200 && res.body != 'null') {
