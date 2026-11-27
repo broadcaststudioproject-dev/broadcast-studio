@@ -112,7 +112,7 @@ class DeviceSecurityService {
           'requestedAt': DateTime.now().toIso8601String(),
           'expiry': '',
         }),
-      );
+      ); 
       return res.statusCode == 200;
     } catch (_) {
       return false;
