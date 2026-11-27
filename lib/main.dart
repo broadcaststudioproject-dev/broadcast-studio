@@ -70,7 +70,7 @@ class PocketPCRApp extends StatelessWidget {
   const PocketPCRApp({Key? key}) : super(key: key);
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
       title: 'KINGJVR',
       debugShowCheckedModeBanner: false,
       home: SecurityGate(child: StudioScreen()),
