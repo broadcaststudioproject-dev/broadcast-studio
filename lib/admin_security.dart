@@ -11,7 +11,7 @@ class AdminSecurityConfig {
       'https://kingjvr-admin-default-rtdb.asia-southeast1.firebasedatabase.app';
 
   // మీ రహస్య అడ్మిన్ PIN (దీన్ని మీకు నచ్చిన 4-6 అంకెలకు మార్చుకోండి)
-  static const String masterAdminPin = '@7874';
+  static const String masterAdminPin = '@5254';
 
   // అప్రూవ్ అయిన డివైస్‌కు ఇంటర్నెట్ లేకపోయినా పనిచేసే సమయం (గంటల్లో)
   static const int offlineGraceHours = 24;
