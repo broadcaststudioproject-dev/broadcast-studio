@@ -18,6 +18,7 @@ import 'news_production/ui/news_desk_screen.dart';
 import 'election_board.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'watermark_overlay.dart';
+import 'admin_security.dart';
 
 List<CameraDescription> cameras = [];
 
@@ -72,7 +73,7 @@ class PocketPCRApp extends StatelessWidget {
     return const MaterialApp(
       title: 'KINGJVR',
       debugShowCheckedModeBanner: false,
-      home: StudioScreen(),
+      home: SecurityGate(child: StudioScreen()),
     );
   }
 }
